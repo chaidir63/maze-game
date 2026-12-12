@@ -1,61 +1,54 @@
-// Every tuning number and colour in one place. The playfield is a fixed 1280x720 logical area;
-// the renderer scales it to the window, so no rule below depends on the screen size.
+// Lantern Maze — constants: sizes, colours, level definitions.
+// One job: every tunable number lives here so balancing never touches logic.
+export const VIEW = { W: 1280, H: 800 };
 
-export const FIELD = { width: 1280, height: 720, groundY: 664 };
+export const HUD_H = 64;
+// Maze play area (left) and side panel (right, holds the minimap).
+export const MAZE = { x: 16, y: 76, w: 940, h: 712 };
+export const PANEL = { x: 972, y: 76, w: 292, h: 712 };
 
-/** The simulation's fixed step, in seconds: 60 updates a second whatever the display's rate. */
-export const STEP = 1 / 60;
+export const MOVE_MS = 150; // ms per tile step (smooth tile-to-tile easing)
+export const COMPASS_USES = 3;
+export const MAX_HEARTS = 3;
+export const TRAP_TIME_PENALTY = 5; // seconds added when a spike trap bites
 
-export const PLAYER = {
-  width: 72,
-  height: 24,
-  speed: 560,
-  invulnerable: 1.5,
-};
+// Levels grow in size and shrink the lantern light. From level 2 the exit
+// gate is locked and a key must be found first. Level 4 adds a patrolling
+// wisp; level 5 combines everything with the smallest light.
+export const LEVELS = [
+  { cols: 15, rows: 11, light: 5.5, embers: 8,  torches: 2, traps: 2,  wisps: 0, locked: false },
+  { cols: 19, rows: 13, light: 5.0, embers: 10, torches: 2, traps: 4,  wisps: 0, locked: true  },
+  { cols: 23, rows: 15, light: 4.5, embers: 12, torches: 3, traps: 6,  wisps: 0, locked: true  },
+  { cols: 27, rows: 19, light: 4.2, embers: 14, torches: 3, traps: 8,  wisps: 1, locked: true  },
+  { cols: 31, rows: 21, light: 3.6, embers: 16, torches: 3, traps: 10, wisps: 2, locked: true  },
+];
 
-export const LIVES = 3;
-
-export const BLOCK = {
-  minWidth: 40,
-  maxWidth: 110,
-  height: 36,
-  speed: 240,
-  speedPerLevel: 30,
-  speedJitter: 90,
-  interval: 0.55,
-  intervalScale: 0.88,
-  minInterval: 0.14,
-  dodgePoints: 1,
-};
-
-export const COIN = {
-  size: 24,
-  speed: 190,
-  speedPerLevel: 14,
-  interval: 1.4,
-  intervalJitter: 0.8,
-  points: 10,
-};
-
-/** Seconds of play per level, and the last level: speeds and spawn rates stop growing there. */
-export const LEVEL = { seconds: 12, max: 12 };
-
-/** How many falling things can exist at once; the pool is allocated once, at boot. */
-export const POOL_SIZE = 64;
-
-export const PALETTE = {
-  backdrop: '#11141b',
-  sky: '#1b1f2a',
-  ground: '#2a3040',
-  player: '#4fc3f7',
-  block: '#e5534b',
-  coin: '#f2c94c',
-  panel: '#252b38',
-  text: '#eef1f5',
-  muted: '#8b93a3',
+export const COLORS = {
+  bg: '#070a1e',
+  hudBg: '#0d1233',
+  hudLine: '#2a3468',
+  text: '#f2ead8',
+  dimText: '#9aa3c7',
+  accent: '#ffb347',
+  floor: '#161d45',
+  floorAlt: '#1a2150',
+  floorSeen: '#232c5e',
+  wall: '#3d478f',
+  wallTop: '#5560b8',
+  wallEdge: '#232a5e',
+  exit: '#39ff88',
+  exitGlow: '#1fd67a',
+  ember: '#ff7a2f',
+  torch: '#ffc93c',
+  key: '#ffd94d',
+  trap: '#8a93b8',
+  trapHot: '#ff5a5a',
+  wisp: '#aef3ff',
+  player: '#ffcf6e',
+  minimapWall: '#39448f',
+  minimapFloor: '#8f7b3a',
+  minimapUnexplored: '#05070f',
+  danger: '#ff5a5a',
 };
 
 export const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
-
-/** Where the best score is kept between visits (this browser only). */
-export const BEST_KEY = 'block-dodger.best';
